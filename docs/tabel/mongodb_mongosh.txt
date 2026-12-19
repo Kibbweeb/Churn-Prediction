@@ -1,0 +1,68 @@
+mongosh> use bigdata
+switched to db bigdata
+
+mongosh> db.prediksi_churn.countDocuments()
+1020
+
+mongosh> db.prediksi_churn.countDocuments({ prediksi_churn: 1 })
+606
+
+mongosh> db.prediksi_churn.findOne({ customer_id: 12348 }, { _id: 0 })
+{
+  customer_id: 12348,
+  label_aktual: 0,
+  prediksi_churn: 1,
+  probabilitas_churn: 0.6021,
+  segmen_risiko: 'sedang',
+  model: 'GBTClassifier',
+  cutoff_date: '2011-09-09',
+  dibuat_pada: {
+    '$date': '2026-12-06T19:17:28+00:00'
+  }
+}
+
+mongosh> db.prediksi_churn.find({ prediksi_churn: 1 },
+         { _id: 0, customer_id: 1, probabilitas_churn: 1, segmen_risiko: 1 })
+         .sort({ probabilitas_churn: -1 }).limit(3)
+[
+  {
+    customer_id: 17638,
+    probabilitas_churn: 0.9703,
+    segmen_risiko: 'tinggi'
+  },
+  {
+    customer_id: 14989,
+    probabilitas_churn: 0.9634,
+    segmen_risiko: 'tinggi'
+  },
+  {
+    customer_id: 16666,
+    probabilitas_churn: 0.9618,
+    segmen_risiko: 'tinggi'
+  }
+]
+
+mongosh> db.prediksi_churn.aggregate([
+         { $group: { _id: "$segmen_risiko", jumlah: { $sum: 1 } } },
+         { $sort: { jumlah: -1 } } ])
+[
+  {
+    _id: 'tinggi',
+    jumlah: 437
+  },
+  {
+    _id: 'rendah',
+    jumlah: 414
+  },
+  {
+    _id: 'sedang',
+    jumlah: 169
+  }
+]
+
+mongosh> db.prediksi_churn.getIndexes().map(i => i.name)
+[
+  '_id_',
+  'idx_customer',
+  'idx_segmen_prob'
+]

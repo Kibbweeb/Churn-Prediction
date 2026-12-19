@@ -1,0 +1,21 @@
+* text=auto
+
+# Teks dinormalisasi ke LF
+*.py      text eol=lf
+*.scala   text eol=lf
+*.js      text eol=lf
+*.md      text eol=lf
+*.yml     text eol=lf
+*.conf    text eol=lf
+*.env     text eol=lf
+*.example text eol=lf
+*.csv     text eol=lf
+
+# Biner
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.pdf  binary
+*.docx binary
+*.xlsx binary
+*.pptx binary

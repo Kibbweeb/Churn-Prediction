@@ -1,0 +1,24 @@
+# Lingkungan Python lokal
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Konfigurasi Hadoop lokal (salin dari hadoop.env.example)
+hadoop.env
+
+# Dataset dan dokumen tugas (tidak di-push)
+data/
+docs/dokumen/
+
+# File hasil generate
+docs/tabel/mongodb_seed.js
+spark-warehouse/
+metastore_db/
+derby.log
+
+# Editor dan OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
